@@ -11,7 +11,10 @@ const user = {
 };
 
 function MyButton() {
-  return <button>I'm a button</button>;
+  function handleClick() {
+    alert("You Cliked Me! ☑️");
+  }
+  return <button onClick={handleClick}>I'm a button</button>;
 }
 
 function AdminPanel() {
