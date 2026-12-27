@@ -40,8 +40,17 @@ const products = [
   { title: "Apple", isFruit: true, id: 3 },
 ];
 
+function SharedDataButton({ count, onClick }) {
+  return <button onClick={onClick}>Cliked {count} times</button>;
+}
+
 function App() {
   const [count, setCount] = useState(0);
+  const [countOnClick, setCountOnClick] = useState(0);
+
+  function handleClick() {
+    setCountOnClick(countOnClick + 1);
+  }
 
   function increaseCount() {
     setCount(count + 1);
@@ -91,6 +100,10 @@ function App() {
       </div>
 
       <ul>{listItems}</ul>
+
+      <h3>Counters that upgrade together</h3>
+      <SharedDataButton count={countOnClick} onClick={handleClick} />
+      <SharedDataButton count={countOnClick} onClick={handleClick} />
     </div>
   );
 }
