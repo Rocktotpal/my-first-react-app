@@ -11,10 +11,11 @@ const user = {
 };
 
 function MyButton() {
+  const [count, setCount] = useState(0);
   function handleClick() {
-    alert("You Cliked Me! ☑️");
+    setCount(count + 1);
   }
-  return <button onClick={handleClick}>I'm a button</button>;
+  return <button onClick={handleClick}>Clicked {count} times</button>;
 }
 
 function AdminPanel() {
@@ -82,6 +83,8 @@ function App() {
       <button onClick={increaseCount}>Increase</button>
 
       <button onClick={decreaseCount}>Decrease</button>
+
+      <MyButton />
       <div>
         {/* <h3>{content}</h3> */}
         {isLoggedIn ? <AdminPanel /> : <LoginForm />}
