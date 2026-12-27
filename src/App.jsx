@@ -4,6 +4,16 @@ import { useState } from "react";
 // import viteLogo from './assets/vite.svg'
 import "./App.css";
 
+const user = {
+  name: "Hedy Lamarr",
+  imageUrl: "https://react.dev/images/docs/scientists/yXOvdOSs.jpg",
+  imageSize: 90,
+};
+
+function MyButton() {
+  return <button>I'm a button</button>;
+}
+
 function App() {
   const [count, setCount] = useState(0);
 
@@ -19,7 +29,19 @@ function App() {
     <div>
       <h1>My First React Project</h1>
 
+      <h2>{user.name}</h2>
+      <img
+        className="avatar"
+        src={user.imageUrl}
+        alt={"Photo of " + user.name}
+        style={{
+          width: user.imageSize * 2,
+          height: user.imageSize * 2,
+        }}
+      />
+
       <h2>Count: {count}</h2>
+      <MyButton />
 
       <button onClick={increaseCount}>Increase</button>
 
