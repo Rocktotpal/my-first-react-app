@@ -14,6 +14,22 @@ function MyButton() {
   return <button>I'm a button</button>;
 }
 
+function AdminPanel() {
+  return <h3>Hey I'm the Admin 😁</h3>;
+}
+
+function LoginForm() {
+  return <h3>Please login to get statrted</h3>;
+}
+
+// let content;
+const isLoggedIn = true;
+// if (isLoggedIn) {
+//   content = <AdminPanel />;
+// } else {
+//   content = <LoginForm />;
+// }
+
 function App() {
   const [count, setCount] = useState(0);
 
@@ -46,6 +62,10 @@ function App() {
       <button onClick={increaseCount}>Increase</button>
 
       <button onClick={decreaseCount}>Decrease</button>
+      <div>
+        {/* <h3>{content}</h3> */}
+        {isLoggedIn ? <AdminPanel /> : <LoginForm />}
+      </div>
     </div>
   );
 }
