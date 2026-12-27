@@ -30,6 +30,12 @@ const isLoggedIn = true;
 //   content = <LoginForm />;
 // }
 
+const products = [
+  { title: "Cabbage", isFruit: false, id: 1 },
+  { title: "Garlic", isFruit: false, id: 2 },
+  { title: "Apple", isFruit: true, id: 3 },
+];
+
 function App() {
   const [count, setCount] = useState(0);
 
@@ -40,6 +46,17 @@ function App() {
   function decreaseCount() {
     setCount(count - 1);
   }
+
+  const listItems = products.map((product) => (
+    <li
+      key={product.id}
+      style={{
+        color: product.isFruit ? "magenta" : "darkgreen",
+      }}
+    >
+      {product.title}
+    </li>
+  ));
 
   return (
     <div>
@@ -66,6 +83,8 @@ function App() {
         {/* <h3>{content}</h3> */}
         {isLoggedIn ? <AdminPanel /> : <LoginForm />}
       </div>
+
+      <ul>{listItems}</ul>
     </div>
   );
 }
